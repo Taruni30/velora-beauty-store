@@ -361,12 +361,24 @@ const edits = {
 // 4. IMAGE PATH
 
 
-// 4. IMAGE PATH
+
+// ==========================================
+// 4. IMAGE PATH — LOCAL + GITHUB PAGES
+// ==========================================
 
 function imagePath(file) {
-    const isInsideTemplate = window.location.pathname.includes("/template/");
-    return (isInsideTemplate ? "../images/" : "images/") + file;
+
+    // Remove any existing images/ or ../images/ prefix
+    const cleanFile = file
+        .replace(/^(\.\.\/)?images\//, "");
+
+    // Pages inside template need to go one folder up
+    const isInsideTemplate =
+        window.location.pathname.includes("/template/");
+
+    return (isInsideTemplate ? "../images/" : "images/") + cleanFile;
 }
+
 
 
 
