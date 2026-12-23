@@ -2,333 +2,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout | VELORA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | VELORA</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../static/style.css">
+<style>
+* { box-sizing: border-box; }
 
-    <style>
-        .checkout-page {
-            background: #F8EFEB;
-            min-height: 85vh;
-            padding: 60px 7%;
-            color: #594044;
-            font-family: 'DM Sans', sans-serif;
-        }
+body {
+    margin: 0;
+    background: #F8EFEB;
+    color: #594044;
+    font-family: 'DM Sans', sans-serif;
+}
 
-        .checkout-heading {
-            text-align: center;
-            margin-bottom: 40px;
-        }
+header {
+    background: #fffaf8;
+    padding: 22px 7%;
+    border-bottom: 1px solid #E8CBCD;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        .checkout-heading p {
-            color: #A66F75;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-size: 11px;
-        }
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    color: #594044;
+    text-decoration: none;
+}
 
-        .checkout-heading h1 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: clamp(35px, 5vw, 50px);
-            margin: 12px 0;
-        }
+nav a {
+    color: #594044;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+}
 
-        .checkout-layout {
-            max-width: 1100px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.3fr 0.8fr;
-            gap: 35px;
-            align-items: start;
-        }
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 25px 80px;
+}
 
-        .checkout-form,
-        .checkout-summary {
-            background: #fffaf8;
-            border: 1px solid #E8CBCD;
-            padding: 32px;
-        }
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-        .checkout-form h2,
-        .checkout-summary h2 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 400;
-            font-size: 26px;
-            margin: 0 0 25px;
-        }
+.heading p {
+    color: #A66F75;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 46px;
+    margin: 10px 0;
+}
 
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            margin-bottom: 8px;
-            color: #594044;
-        }
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+    align-items: start;
+}
 
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px 14px;
-            border: 1px solid #E8CBCD;
-            background: #fff;
-            color: #594044;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            outline: none;
-        }
+.form-panel, .summary-panel {
+    background: #fffaf8;
+    border: 1px solid #E8CBCD;
+    padding: 30px;
+}
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: #A66F75;
-        }
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 25px;
+    margin: 0 0 25px;
+}
 
-        .form-group textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
+.form-group {
+    margin-bottom: 19px;
+}
 
-        .place-order-btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
-            background: #A66F75;
-            color: white;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
 
-        .place-order-btn:hover {
-            background: #594044;
-        }
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #E8CBCD;
+    background: white;
+    font: inherit;
+    font-size: 14px;
+    color: #594044;
+    outline: none;
+}
 
-        .checkout-item {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 13px 0;
-            border-bottom: 1px solid #E8CBCD;
-            font-size: 13px;
-        }
+input:focus, textarea:focus {
+    border-color: #A66F75;
+}
 
-        .checkout-total {
-            display: flex;
-            justify-content: space-between;
-            font-size: 19px;
-            font-weight: 700;
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid #E8CBCD;
-        }
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
 
-        .payment-note {
-            background: #F8EFEB;
-            padding: 15px;
-            margin-top: 20px;
-            font-size: 12px;
-            line-height: 1.7;
-            color: #806B6D;
-        }
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #E8CBCD;
+    font-size: 13px;
+}
 
-        .back-to-bag {
-            display: block;
-            margin-top: 20px;
-            text-align: center;
-            color: #A66F75;
-            text-decoration: none;
-            font-size: 13px;
-        }
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: 700;
+    padding-top: 20px;
+    margin-top: 15px;
+}
 
-        @media (max-width: 800px) {
-            .checkout-layout {
-                grid-template-columns: 1fr;
-            }
+.demo-note {
+    background: #F8EFEB;
+    padding: 15px;
+    margin-top: 25px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #806B6D;
+}
 
-            .checkout-page {
-                padding: 40px 5%;
-            }
-        }
+.place-order {
+    width: 100%;
+    padding: 16px;
+    background: #A66F75;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
 
-        @media (max-width: 500px) {
-            .checkout-form,
-            .checkout-summary {
-                padding: 22px;
-            }
-        }
-    </style>
+.place-order:hover {
+    background: #594044;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #A66F75;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 45px 20px;
+    background: #fffaf8;
+    border: 1px solid #E8CBCD;
+}
+
+.success-message h2 {
+    font-size: 32px;
+}
+
+footer {
+    background: #594044;
+    color: #fffaf8;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    letter-spacing: 4px;
+}
+
+footer p {
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 36px;
+    }
+}
+
+@media(max-width: 430px) {
+    .form-panel, .summary-panel {
+        padding: 20px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header class="navbar">
-        <a href="index.html" class="logo">VELORA</a>
+<header>
+    <a href="../index.html" class="logo">VELORA</a>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="cart.html">My Bag</a>
+    </nav>
+</header>
 
-        <nav class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="index.html#shop">Shop</a>
-            <a href="cart.html">Bag</a>
-        </nav>
-    </header>
+<main>
+    <div class="heading">
+        <p>One step closer</p>
+        <h1>Checkout</h1>
+    </div>
 
-    <main class="checkout-page">
+    <div id="checkoutContent" class="checkout-layout">
 
-        <div class="checkout-heading">
-            <p>Almost yours</p>
-            <h1>Checkout</h1>
-        </div>
+        <form class="form-panel" id="checkoutForm">
+            <h2>Delivery Details</h2>
 
-        <div class="checkout-layout">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required placeholder="Your full name">
+            </div>
 
-            <form class="checkout-form" id="checkoutForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="Your email address">
+            </div>
 
-                <h2>Delivery Details</h2>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+            </div>
 
-                <div class="form-group">
-                    <label for="customerName">Full Name</label>
-                    <input type="text" id="customerName" required placeholder="Enter your full name">
-                </div>
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <textarea id="address" required placeholder="House number, street, area, city and pincode"></textarea>
+            </div>
 
-                <div class="form-group">
-                    <label for="customerEmail">Email Address</label>
-                    <input type="email" id="customerEmail" required placeholder="Enter your email">
-                </div>
+            <button type="submit" class="place-order">Place Demo Order</button>
 
-                <div class="form-group">
-                    <label for="customerPhone">Phone Number</label>
-                    <input type="tel" id="customerPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
-                </div>
+            <a href="cart.html" class="back-link">← Back to Shopping Bag</a>
+        </form>
 
-                <div class="form-group">
-                    <label for="customerAddress">Delivery Address</label>
-                    <textarea id="customerAddress" required placeholder="House number, street, area, city, pincode"></textarea>
-                </div>
+        <aside class="summary-panel">
+            <h2>Your Order</h2>
 
-                <button type="submit" class="place-order-btn">
-                    Place Demo Order
-                </button>
+            <div id="checkoutItems"></div>
 
-                <a href="cart.html" class="back-to-bag">
-                    ← Back to Shopping Bag
-                </a>
+            <div class="order-total">
+                <span>Total</span>
+                <span id="checkoutTotal">₹0</span>
+            </div>
 
-            </form>
+            <div class="demo-note">
+                <strong>Demo Checkout</strong><br>
+                This is a frontend demonstration only. No real payment will be taken or processed.
+            </div>
+        </aside>
 
-            <aside class="checkout-summary">
+    </div>
 
-                <h2>Your Order</h2>
-
-                <div id="checkoutItems">
-                    Loading order...
-                </div>
-
-                <div class="checkout-total">
-                    <span>Total</span>
-                    <span id="checkoutTotal">₹0</span>
-                </div>
-
-                <div class="payment-note">
-                    <strong>Demo Checkout</strong><br>
-                    This is a frontend demonstration. No real payment will be collected or processed.
-                </div>
-
-            </aside>
-
-        </div>
-    </main>
-
-    <footer class="footer">
-        <h2>VELORA</h2>
+    <section id="successMessage" class="success-message">
+        <h2>Thank you for your order!</h2>
+        <p>Your VELORA demo order has been placed successfully.</p>
         <p>Little luxuries. Everyday rituals.</p>
-        <p>© 2026 VELORA. All rights reserved.</p>
-    </footer>
+        <a href="../index.html" class="place-order" style="display:inline-block; width:auto; text-decoration:none; margin-top:20px;">
+            Continue Shopping
+        </a>
+    </section>
+</main>
 
-    <script>
-        const cartKey = "veloraCart";
-        const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+<footer>
+    <h2>VELORA</h2>
+    <p>Little luxuries. Everyday rituals.</p>
+    <p>© 2026 VELORA. All rights reserved.</p>
+</footer>
 
-        const checkoutItems = document.getElementById("checkoutItems");
-        const checkoutTotal = document.getElementById("checkoutTotal");
+<script>
+const CART_KEY = "veloraCart";
 
-        function formatPrice(amount) {
-            return "₹" + Number(amount || 0).toLocaleString("en-IN");
-        }
+function readCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
 
-        function getItemQuantity(item) {
-            return Number(item.quantity || item.qty || 1);
-        }
+let cart = readCart();
 
-        function getCartTotal() {
-            return cart.reduce((total, item) => {
-                return total + Number(item.price || 0) * getItemQuantity(item);
-            }, 0);
-        }
+function quantityOf(item) {
+    return Math.max(1, Number(item.quantity || item.qty || 1));
+}
 
-        function renderCheckoutItems() {
-            if (!cart.length) {
-                checkoutItems.innerHTML =
-                    "<p>Your bag is empty. Please add products before checkout.</p>";
-                checkoutTotal.textContent = formatPrice(0);
-                return;
-            }
+function money(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
 
-            checkoutItems.innerHTML = cart.map(item => {
-                const quantity = getItemQuantity(item);
-                const itemTotal = Number(item.price || 0) * quantity;
+function totalAmount() {
+    return cart.reduce((sum, item) => {
+        return sum + Number(item.price || 0) * quantityOf(item);
+    }, 0);
+}
 
-                return `
-                    <div class="checkout-item">
-                        <span>${item.name} × ${quantity}</span>
-                        <strong>${formatPrice(itemTotal)}</strong>
-                    </div>
-                `;
-            }).join("");
+function renderOrder() {
+    const items = document.getElementById("checkoutItems");
+    const total = document.getElementById("checkoutTotal");
+    const form = document.getElementById("checkoutForm");
 
-            checkoutTotal.textContent = formatPrice(getCartTotal());
-        }
+    if (!cart.length) {
+        items.innerHTML = `
+            <p>Your shopping bag is empty.</p>
+            <a href="../index.html#shop" style="color:#A66F75;">Return to shop</a>
+        `;
+        total.textContent = money(0);
+        form.querySelector("button[type='submit']").disabled = true;
+        return;
+    }
 
-        renderCheckoutItems();
+    items.innerHTML = cart.map(item => `
+        <div class="order-item">
+            <span>${String(item.name || "Product")} × ${quantityOf(item)}</span>
+            <strong>${money(Number(item.price || 0) * quantityOf(item))}</strong>
+        </div>
+    `).join("");
 
-        document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-            event.preventDefault();
+    total.textContent = money(totalAmount());
+}
 
-            if (!cart.length) {
-                alert("Your shopping bag is empty. Please add a product first.");
-                window.location.href = "index.html#shop";
-                return;
-            }
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+    event.preventDefault();
 
-            const order = {
-                customer: {
-                    name: document.getElementById("customerName").value.trim(),
-                    email: document.getElementById("customerEmail").value.trim(),
-                    phone: document.getElementById("customerPhone").value.trim(),
-                    address: document.getElementById("customerAddress").value.trim()
-                },
-                items: cart,
-                total: getCartTotal(),
-                date: new Date().toLocaleString()
-            };
+    cart = readCart();
 
-            localStorage.setItem("veloraLastOrder", JSON.stringify(order));
-            localStorage.removeItem(cartKey);
+    if (!cart.length) {
+        alert("Your shopping bag is empty. Please add a product first.");
+        window.location.href = "cart.html";
+        return;
+    }
 
-            window.location.href = "order-success.html";
-        });
-    </script>
+    const order = {
+        customerName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        items: cart,
+        total: totalAmount(),
+        orderDate: new Date().toLocaleString()
+    };
+
+    localStorage.setItem("veloraLastOrder", JSON.stringify(order));
+    localStorage.removeItem(CART_KEY);
+
+    document.getElementById("checkoutContent").style.display = "none";
+    document.getElementById("successMessage").style.display = "block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderOrder();
+</script>
 
 </body>
 </html>
