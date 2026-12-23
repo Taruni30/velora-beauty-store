@@ -358,36 +358,43 @@ const edits = {
 };
 
 
-// 4. IMAGE PATH
+// 4. PAGE AND IMAGE PATHS
+// Supports both root index.html and pages inside template/
 
-
-
-// ==========================================
-// 4. IMAGE PATH — LOCAL + GITHUB PAGES
-// ==========================================
+function isInsideTemplate() {
+    return window.location.pathname.includes("/template/");
+}
 
 function imagePath(file) {
+    const cleanFile = file.replace(/^(\.\.\/)?images\//, "");
+    return (isInsideTemplate() ? "../images/" : "images/") + cleanFile;
+}
 
-    // Remove any existing images/ or ../images/ prefix
-    const cleanFile = file
-        .replace(/^(\.\.\/)?images\//, "");
+function pagePath(file) {
+    return isInsideTemplate() ? file : "template/" + file;
+}
 
-    // Pages inside template need to go one folder up
-    const isInsideTemplate =
-        window.location.pathname.includes("/template/");
-
-    return (isInsideTemplate ? "../images/" : "images/") + cleanFile;
+function homePath() {
+    return isInsideTemplate() ? "index.html" : "index.html";
 }
 
 
+// Fix the cart link on the root homepage
+document.querySelectorAll('a[href="cart.html"]').forEach(link => {
+    link.href = pagePath("cart.html");
+});
 
 
 // 5. PRODUCT CARDS
 
 function productCard(product) {
+    const detailsLink = pagePath(
+        "product.html?product=" + encodeURIComponent(product.name)
+    );
+
     return `
         <article class="product-card">
-            <a href="product.html?product=${encodeURIComponent(product.name)}">
+            <a href="${detailsLink}">
                 <div class="product-image">
                     <img src="${imagePath(product.image)}"
                          alt="${product.name}">
@@ -404,8 +411,7 @@ function productCard(product) {
                 <p class="product-price">₹${product.price}</p>
 
                 <div class="product-actions">
-                    <a class="view-details"
-                       href="product.html?product=${encodeURIComponent(product.name)}">
+                    <a class="view-details" href="${detailsLink}">
                        View Details
                     </a>
 
@@ -509,13 +515,13 @@ function addToCart(name, price) {
     }
 
     saveCart();
+    displayCart();
 
     alert(name + " added to your bag!");
 }
 
 
 // 11. CART DISPLAY
-
 
 function displayCart() {
     const cartItems = document.getElementById("cartItems");
@@ -527,7 +533,7 @@ function displayCart() {
             <div class="empty-cart">
                 <h3>Your bag is waiting for a little love.</h3>
                 <p>Discover your everyday favourites at VELORA.</p>
-                <a href="index.html#shop" class="primary-btn">
+                <a href="${homePath()}#shop" class="primary-btn">
                     Continue Shopping
                 </a>
             </div>
@@ -554,12 +560,10 @@ function displayCart() {
         return `
             <div class="cart-item">
 
-                <img src="${image}" alt="${item.name}">
+                ${image ? `<img src="${image}" alt="${item.name}">` : ""}
 
                 <div class="cart-item-info">
-
                     <h3>${item.name}</h3>
-
                     <p>₹${item.price}</p>
 
                     <div class="quantity-controls">
@@ -572,7 +576,6 @@ function displayCart() {
                             onclick="removeItem(${index})">
                         Remove
                     </button>
-
                 </div>
 
                 <strong class="cart-item-price">
@@ -594,6 +597,8 @@ function displayCart() {
 // 12. QUANTITY AND REMOVE
 
 function changeQuantity(index, amount) {
+    if (!cart[index]) return;
+
     cart[index].quantity += amount;
 
     if (cart[index].quantity <= 0) {
@@ -605,6 +610,8 @@ function changeQuantity(index, amount) {
 }
 
 function removeItem(index) {
+    if (!cart[index]) return;
+
     cart.splice(index, 1);
     saveCart();
     displayCart();
@@ -727,7 +734,9 @@ function renderBeautyBox() {
     list.querySelectorAll("input").forEach(input => {
         input.addEventListener("change", () => {
             if (input.checked) {
-                beautyBox.push(input.value);
+                if (!beautyBox.includes(input.value)) {
+                    beautyBox.push(input.value);
+                }
             } else {
                 beautyBox = beautyBox.filter(
                     name => name !== input.value
@@ -789,6 +798,7 @@ if (addBeautyBox) {
 
         if (existing) {
             existing.quantity++;
+            existing.price = total;
         } else {
             cart.push({
                 name: "Custom VELORA Beauty Box",
@@ -798,6 +808,7 @@ if (addBeautyBox) {
         }
 
         saveCart();
+        displayCart();
 
         alert("Your custom VELORA Beauty Box has been added!");
     });
@@ -822,7 +833,7 @@ function renderProductDetails() {
         container.innerHTML = `
             <div class="product-not-found">
                 <h2>Oops! Product not found.</h2>
-                <a href="index.html">Return to VELORA</a>
+                <a href="${homePath()}">Return to VELORA</a>
             </div>
         `;
         return;
@@ -877,7 +888,7 @@ function renderProductDetails() {
                     Add to Bag — ₹${product.price}
                 </button>
 
-                <a href="index.html#shop"
+                <a href="${homePath()}#shop"
                    class="back-to-shop">
                     ← Continue Shopping
                 </a>
@@ -905,39 +916,19 @@ if (checkoutBtn) {
             return;
         }
 
-        window.location.href = "checkout.html";
+        window.location.href = pagePath("checkout.html");
     });
 }
 
 
-// 20. INITIALISE WEBSITE
-
-renderProducts(
-    products.filter(p => featuredNames.includes(p.name)),
-    "featuredProducts"
-);
-
-renderProducts(products, "allProducts");
-
-renderBeautyBox();
-
-renderProductDetails();
-
-updateCartCount();
-
-displayCart();
-
-// ==========================================
-// VELORA PRODUCT SEARCH
-// ==========================================
+// 20. PRODUCT SEARCH
 
 const productSearch = document.getElementById("productSearch");
 const clearSearch = document.getElementById("clearSearch");
+const searchButton = document.getElementById("searchButton");
 
 if (productSearch) {
-
     productSearch.addEventListener("input", () => {
-
         const searchTerm = productSearch.value
             .trim()
             .toLowerCase();
@@ -957,15 +948,11 @@ if (productSearch) {
                 ? `Search results for "${productSearch.value}"`
                 : "All Products";
         }
-
     });
-
 }
 
 if (clearSearch && productSearch) {
-
     clearSearch.addEventListener("click", () => {
-
         productSearch.value = "";
 
         renderProducts(products, "allProducts");
@@ -973,15 +960,29 @@ if (clearSearch && productSearch) {
         const label = document.getElementById("activeEditLabel");
 
         if (label) label.textContent = "All Products";
-
     });
-
 }
-
-const searchButton = document.getElementById("searchButton");
 
 if (searchButton && productSearch) {
     searchButton.addEventListener("click", () => {
         productSearch.dispatchEvent(new Event("input"));
     });
 }
+
+
+// 21. INITIALISE WEBSITE
+
+renderProducts(
+    products.filter(p => featuredNames.includes(p.name)),
+    "featuredProducts"
+);
+
+renderProducts(products, "allProducts");
+
+renderBeautyBox();
+
+renderProductDetails();
+
+updateCartCount();
+
+displayCart();
