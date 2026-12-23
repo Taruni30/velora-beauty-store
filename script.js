@@ -713,34 +713,37 @@ if (clearFilter) {
 
 let beautyBox = [];
 
+
 function renderBeautyBox() {
-    const list = document.getElementById("boxProductList");
+    const boxProductList = document.getElementById("boxProductList");
 
-    if (!list) return;
+    if (!boxProductList) return;
 
-    const availableProducts = products.filter(
-        p => p.category !== "Gift Sets"
+    const boxProducts = products.filter(
+        product => product.category !== "Gift Sets"
     );
 
-    list.innerHTML = availableProducts.map(product => `
+    boxProductList.innerHTML = boxProducts.map(product => `
         <label class="box-product">
-            <input type="checkbox"
-                   value="${product.name}"
-                   ${beautyBox.includes(product.name) ? "checked" : ""}>
-            <span>${product.name} — ₹${product.price}</span>
+            <input
+                type="checkbox"
+                value="${product.name}"
+                ${beautyBox.includes(product.name) ? "checked" : ""}
+            >
+
+            <span class="box-product-name">${product.name}</span>
+            <span class="box-product-price">₹${product.price}</span>
         </label>
     `).join("");
 
-    list.querySelectorAll("input").forEach(input => {
-        input.addEventListener("change", () => {
-            if (input.checked) {
-                if (!beautyBox.includes(input.value)) {
-                    beautyBox.push(input.value);
-                }
-            } else {
-                beautyBox = beautyBox.filter(
-                    name => name !== input.value
-                );
+    boxProductList.querySelectorAll("input").forEach(input => {
+        input.addEventListener("change", function() {
+            const index = beautyBox.indexOf(this.value);
+
+            if (this.checked && index === -1) {
+                beautyBox.push(this.value);
+            } else if (!this.checked && index !== -1) {
+                beautyBox.splice(index, 1);
             }
 
             updateBeautyBox();
