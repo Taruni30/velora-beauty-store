@@ -1142,3 +1142,67 @@ h1 em, h2 em, h3 em, .footer-note em { color: var(--rosewood); font-weight: 400;
         font-size: 25px;
     }
 }
+
+/* ==========================================
+   VELORA - FINAL RESPONSIVE POLISH
+========================================== */
+
+@media (max-width: 780px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .cart-summary {
+        position: static;
+        width: 100%;
+    }
+
+    .product-detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .box-product-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .cart-page {
+        padding: 35px 5%;
+    }
+
+    .cart-item {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 12px;
+    }
+
+    .cart-item > img {
+        width: 80px;
+        height: 100px;
+        grid-row: span 2;
+    }
+
+    .cart-item-price {
+        text-align: left;
+    }
+
+    .cart-summary {
+        padding: 22px 17px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    .box-builder {
+        padding: 20px 14px;
+    }
+}
