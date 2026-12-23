@@ -2,6 +2,8 @@
 
 **Little luxuries. Everyday rituals.**
 
+ **Live Website:** [Visit VELORA](https://Taruni30.github.io/velora-beauty-store/)
+
 VELORA is a modern, aesthetic skincare and beauty e-commerce storefront designed to provide a smooth and engaging online shopping experience. Featuring a sophisticated dusty rose theme, the website showcases curated beauty collections, individual product details, and an interactive shopping cart.
 
 ## Features
@@ -51,8 +53,10 @@ velora/
 │   ├── checkout.html
 │   └── order-success.html
 │
+├── index.html
 └── README.md
 ```
+
 ## How to Run the Project
 
 1. Clone or download this repository.
@@ -60,14 +64,14 @@ velora/
 3. Open `template/index.html` using the Live Server extension.
 4. Explore the VELORA storefront and its interactive features.
 
+Alternatively, visit the live website using the link provided above.
+
 ## Project Scope
 
 VELORA is a frontend e-commerce demonstration project. It simulates the shopping experience, including product browsing, cart management, and checkout. It does not currently include a backend database or real payment gateway.
 
 ## Developed With
-VELORA — Beauty & Skincare Store
 
-A frontend development project built using HTML, CSS, and JavaScript.
 **VELORA — Beauty & Skincare Store**
 
 A frontend development project built using HTML, CSS, and JavaScript.
