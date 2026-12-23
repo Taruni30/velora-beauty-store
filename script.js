@@ -360,9 +360,14 @@ const edits = {
 
 // 4. IMAGE PATH
 
+
+// 4. IMAGE PATH
+
 function imagePath(file) {
-    return "images/" + file;
+    const isInsideTemplate = window.location.pathname.includes("/template/");
+    return (isInsideTemplate ? "../images/" : "images/") + file;
 }
+
 
 
 // 5. PRODUCT CARDS
