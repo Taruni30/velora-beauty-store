@@ -1206,3 +1206,73 @@ h1 em, h2 em, h3 em, .footer-note em { color: var(--rosewood); font-weight: 400;
         padding: 20px 14px;
     }
 }
+/* ==========================================
+   VELORA - BEAUTY BOX ALIGNMENT FIX
+========================================== */
+
+.box-builder {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    align-items: start;
+    gap: 35px;
+    width: 100%;
+}
+
+.box-product-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.box-product {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.box-product img {
+    width: 85px;
+    height: 95px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.box-product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.box-product button {
+    flex-shrink: 0;
+}
+
+.box-summary {
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky;
+    top: 110px;
+}
+
+@media (max-width: 780px) {
+    .box-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .box-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 520px) {
+    .box-product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .box-product {
+        gap: 12px;
+    }
+}
